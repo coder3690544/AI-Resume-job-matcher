@@ -1,0 +1,12 @@
+# SmartMatch AI — Backend dependencies
+# Install with:  pip install -r requirements.txt
+
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pymupdf>=1.24.0          # PDF text extraction (imported as fitz)
+python-multipart>=0.0.9  # required by FastAPI for Form/File uploads
+scikit-learn>=1.5.0      # TF-IDF vectoriser + cosine similarity
+
+# Testing
+pytest>=8.0.0
+httpx>=0.27.0            # required by FastAPI TestClient

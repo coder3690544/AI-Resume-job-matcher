@@ -220,6 +220,25 @@ class TestAnalyzeEndpointValidation:
         )
         assert response.status_code == 413
 
+    def test_scanned_image_only_pdf_returns_422(self):
+        """Uploading an image-only PDF with no text layer should return HTTP 422."""
+        import fitz
+        doc = fitz.open()
+        page = doc.new_page()
+        pix = fitz.Pixmap(fitz.csRGB, fitz.IRect(0, 0, 100, 100), 1)
+        rect = fitz.Rect(50, 50, 200, 200)
+        page.insert_image(rect, pixmap=pix)
+        pdf_bytes = doc.tobytes()
+        doc.close()
+
+        response = client.post(
+            "/api/analyze",
+            files={"resume": ("scanned.pdf", io.BytesIO(pdf_bytes), "application/pdf")},
+            data={"job_description": "Python backend engineer"},
+        )
+        assert response.status_code == 422
+        assert "No text could be extracted" in response.json()["detail"]
+
 
 # ---------------------------------------------------------------------------
 # Tests: pdf_parser module in isolation

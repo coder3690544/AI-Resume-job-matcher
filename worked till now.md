@@ -2,7 +2,7 @@
 
 > **Project Name:** SmartMatch AI (AI Resume–Job Matcher)  
 > **Status:** Core Full-Stack Application Implemented & Validated  
-> **Test Suite:** 45 / 45 Automated Backend Tests Passing (100%)  
+> **Test Suite:** 46 Automated Backend Tests Passing
 > **Generated:** October 2026  
 
 ---
@@ -135,12 +135,12 @@ flowchart LR
 ## 5. Work Completed: Testing & Quality Assurance
 
 ### Automated Backend Tests (`backend/tests/test_backend.py`)
-A comprehensive test suite of **45 tests** was developed covering all edge cases, integration points, and mathematical boundaries:
+A comprehensive test suite of **46 tests** was developed covering all edge cases, integration points, and mathematical boundaries:
 
 | Test Group | Number of Tests | Focus Areas |
 | :--- | :---: | :--- |
 | **Health API** | 2 | `200 OK` response, correct payload structure |
-| **Endpoint Validation** | 6 | Empty JD rejection (`400`), non-PDF rejection (`400`), fake magic bytes (`400`), oversized files (`413`), missing fields |
+| **Endpoint Validation** | 7 | Empty JD rejection (`400`), non-PDF rejection (`400`), fake magic bytes (`400`), oversized files (`413`), scanned/image-only PDF rejection (`422`), missing fields |
 | **PDF Parser Unit Tests** | 2 | Clean text extraction, empty PDF error handling |
 | **TF-IDF & Cosine Tests** | 8 | Identical texts ($1.0$), highly related texts, unrelated texts, empty strings, whitespace-only, output range $[0.0, 1.0]$ |
 | **Skill Extraction Regex** | 12 | Exact language boundaries (`C` vs words, `Java` vs `JavaScript`), alias matching (`js`, `postgres`, `k8s`), case insensitivity, empty text handling |
@@ -149,9 +149,9 @@ A comprehensive test suite of **45 tests** was developed covering all edge cases
 
 **Execution Result:**
 ```
-collected 45 items
-backend\tests\test_backend.py ............................................. [100%]
-======================== 45 passed in 5.19s ========================
+collected 46 items
+tests/test_backend.py .............................................. [100%]
+======================== 46 passed ========================
 ```
 
 ---

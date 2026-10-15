@@ -128,6 +128,7 @@ smartmatch-ai/
 │   │   ├── App.css                 # Application styling
 │   │   ├── index.css               # Global theme & CSS variables
 │   │   └── sampleData.js           # Sample job descriptions
+│   ├── .env.example            # Environment configuration template
 │   ├── index.html
 │   └── package.json
 ├── worked_till_now.md              # Detailed project history & architecture report
@@ -139,8 +140,8 @@ smartmatch-ai/
 ## ⚡ Quick Start
 
 ### Prerequisites
-- **Python**: 3.11 or higher
-- **Node.js**: 18.0.0 or higher (with npm)
+- **Python**: 3.11 or higher (tested on 3.14.6)
+- **Node.js**: `^20.19.0` or `>=22.12.0` (as required by Vite 8; tested on v24.16.0)
 
 ### 1. Backend Setup
 
@@ -182,6 +183,17 @@ pytest tests/ -v
 ```bash
 cd frontend
 npm install
+```
+
+*(Optional)* Configure the backend URL if your API runs on a non-default host or port:
+```bash
+# Copy example environment configuration
+cp .env.example .env
+```
+> **Note on `VITE_API_BASE_URL`**: By default, the frontend sends requests to `http://127.0.0.1:8000`. You can customize this by setting `VITE_API_BASE_URL` in `frontend/.env` (see [`frontend/.env.example`](frontend/.env.example)).
+
+**Start the frontend development server:**
+```bash
 npm run dev
 ```
 - Web application runs at: `http://localhost:5173`
